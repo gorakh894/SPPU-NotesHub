@@ -15,10 +15,10 @@ const ACCEPTED_FILE_TYPES = [
 ];
 
 const noteSchema = z.object({
-  title: z.string().min(5),
+  title: z.string().min(1, "Title is required."),
   class: z.enum(engineeringBranches),
   semester: z.coerce.number().min(1).max(8),
-  content: z.string().min(20),
+  content: z.string(),
   file: z
     .instanceof(File)
     .optional()

@@ -37,12 +37,12 @@ const ACCEPTED_FILE_TYPES = [
 ];
 
 const noteSchema = z.object({
-  title: z.string().min(5, "Title must be at least 5 characters long."),
+  title: z.string().min(1, "Title is required."),
   class: z.enum(engineeringBranches, {
     required_error: "You need to select an engineering branch.",
   }),
   semester: z.coerce.number({ required_error: "Please select a semester." }),
-  content: z.string().min(20, "Content must be at least 20 characters long."),
+  content: z.string(),
   file: z
     .instanceof(File)
     .optional()
