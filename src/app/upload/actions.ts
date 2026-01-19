@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { engineeringBranches, semesters } from "@/lib/data";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 const ACCEPTED_FILE_TYPES = [
   "image/jpeg",
   "image/jpg",
@@ -24,7 +24,7 @@ const noteSchema = z.object({
     .optional()
     .refine(
       (file) => !file || file.size <= MAX_FILE_SIZE,
-      `Max file size is 5MB.`
+      `Max file size is 50MB.`
     )
     .refine(
       (file) => !file || ACCEPTED_FILE_TYPES.includes(file.type),
