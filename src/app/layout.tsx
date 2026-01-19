@@ -8,7 +8,7 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 
 
 export const metadata: Metadata = {
-  title: "NexusNotes",
+  title: "SPPU NotesHub",
   description: "A collaborative note-sharing app for students.",
 };
 
