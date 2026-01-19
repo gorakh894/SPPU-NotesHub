@@ -35,7 +35,7 @@ export default function Home({
             ? `Notes for ${branch}${
                 semester ? `, Semester ${semester}` : ""
               }`
-            : "Your collaborative hub for academic success. Browse, search, and share notes seamlessly."}
+            : "The ultimate note-sharing platform for SPPU engineering students. Dive into a collection of notes, upload your own, and conquer your exams together."}
         </p>
       </section>
 

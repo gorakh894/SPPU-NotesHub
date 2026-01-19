@@ -21,7 +21,7 @@ const fontHeadline = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "SPPU NotesHub",
-  description: "A collaborative note-sharing app for students.",
+  description: "A collaborative note-sharing platform for engineering students of SPPU. Find and share notes for all branches and semesters.",
 };
 
 export default function RootLayout({
