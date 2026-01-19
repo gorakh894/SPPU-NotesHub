@@ -12,7 +12,7 @@ import {
   SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
 import { engineeringBranches, semesters } from '@/lib/data';
-import { BookOpen, Compass, BookText, ChevronRight } from 'lucide-react';
+import { Compass, BookText, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -46,7 +46,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="border-b">
         <div className="flex items-center gap-2">
-            <BookOpen className="h-6 w-6 text-primary" />
+            <BookText className="h-6 w-6 text-primary" />
             <span className="font-headline text-lg font-semibold">
                 SPPU NotesHub
             </span>
