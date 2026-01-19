@@ -19,10 +19,30 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ACCEPTED_FILE_TYPES = [
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+  "image/webp",
+  "application/pdf",
+];
+
 const noteSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters long."),
   class: z.string().min(2, "Class/Subject is required."),
   content: z.string().min(20, "Content must be at least 20 characters long."),
+  file: z
+    .instanceof(File)
+    .optional()
+    .refine(
+      (file) => !file || file.size <= MAX_FILE_SIZE,
+      `Max file size is 5MB.`
+    )
+    .refine(
+      (file) => !file || ACCEPTED_FILE_TYPES.includes(file.type),
+      "Only .jpg, .jpeg, .png, .webp and .pdf files are accepted."
+    ),
 });
 
 type NoteFormValues = z.infer<typeof noteSchema>;
@@ -35,6 +55,7 @@ export default function UploadPage() {
       title: "",
       class: "",
       content: "",
+      file: undefined,
     },
   });
 
@@ -43,6 +64,9 @@ export default function UploadPage() {
     formData.append("title", data.title);
     formData.append("class", data.class);
     formData.append("content", data.content);
+    if (data.file) {
+      formData.append("file", data.file);
+    }
 
     const result = await uploadNote(formData);
 
@@ -66,7 +90,10 @@ export default function UploadPage() {
           </CardHeader>
           <CardContent>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="space-y-8"
+              >
                 <FormField
                   control={form.control}
                   name="title"
@@ -74,7 +101,10 @@ export default function UploadPage() {
                     <FormItem>
                       <FormLabel>Note Title</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Introduction to Calculus" {...field} />
+                        <Input
+                          placeholder="e.g., Introduction to Calculus"
+                          {...field}
+                        />
                       </FormControl>
                       <FormDescription>
                         A clear and concise title for your note.
@@ -119,8 +149,36 @@ export default function UploadPage() {
                     </FormItem>
                   )}
                 />
+                <FormField
+                  control={form.control}
+                  name="file"
+                  render={({ field: { onChange, onBlur, name, ref } }) => (
+                    <FormItem>
+                      <FormLabel>Attachment (Photo or PDF)</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="file"
+                          accept="image/*,application/pdf"
+                          onChange={(e) =>
+                            onChange(e.target.files && e.target.files[0])
+                          }
+                          onBlur={onBlur}
+                          name={name}
+                          ref={ref}
+                        />
+                      </FormControl>
+                      <FormDescription>
+                        Optionally attach a relevant file. Accepted formats: JPG,
+                        PNG, WEBP, PDF. Max size: 5MB.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <Button type="submit" disabled={form.formState.isSubmitting}>
-                  {form.formState.isSubmitting ? "Uploading..." : "Upload Note"}
+                  {form.formState.isSubmitting
+                    ? "Uploading..."
+                    : "Upload Note"}
                 </Button>
               </form>
             </Form>
