@@ -18,6 +18,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { engineeringBranches } from "@/lib/data";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_FILE_TYPES = [
@@ -30,7 +38,9 @@ const ACCEPTED_FILE_TYPES = [
 
 const noteSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters long."),
-  class: z.string().min(2, "Class/Subject is required."),
+  class: z.enum(engineeringBranches, {
+    required_error: "You need to select an engineering branch.",
+  }),
   content: z.string().min(20, "Content must be at least 20 characters long."),
   file: z
     .instanceof(File)
@@ -53,7 +63,7 @@ export default function UploadPage() {
     resolver: zodResolver(noteSchema),
     defaultValues: {
       title: "",
-      class: "",
+      class: undefined,
       content: "",
       file: undefined,
     },
@@ -118,12 +128,26 @@ export default function UploadPage() {
                   name="class"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Class / Subject</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., Mathematics" {...field} />
-                      </FormControl>
+                      <FormLabel>Engineering Branch</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a branch" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {engineeringBranches.map((branch) => (
+                            <SelectItem key={branch} value={branch}>
+                              {branch}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                       <FormDescription>
-                        The course or subject this note belongs to.
+                        The engineering branch this note belongs to.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>

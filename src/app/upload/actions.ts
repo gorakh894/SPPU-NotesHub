@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { engineeringBranches } from "@/lib/data";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_FILE_TYPES = [
@@ -15,7 +16,7 @@ const ACCEPTED_FILE_TYPES = [
 
 const noteSchema = z.object({
   title: z.string().min(5),
-  class: z.string().min(2),
+  class: z.enum(engineeringBranches),
   content: z.string().min(20),
   file: z
     .instanceof(File)
