@@ -1,5 +1,5 @@
 import { NoteCard } from "@/components/NoteCard";
-import { getNotes, getClasses } from "@/lib/data";
+import { getNotes, getClasses, engineeringBranches } from "@/lib/data";
 import {
   Tabs,
   TabsContent,
@@ -15,8 +15,10 @@ export default function Home({
 }) {
   const query = searchParams?.q || "";
   const notes = getNotes(query);
-  const classes = getClasses(notes);
-  const defaultTab = classes[0] || "";
+  const classes = [...engineeringBranches].sort();
+  
+  // When searching, default to the first tab with results. Otherwise, the first tab.
+  const defaultTab = (query ? getClasses(notes)[0] : classes[0]) || classes[0] || "";
 
   const notesByClass = notes.reduce((acc, note) => {
     (acc[note.class] = acc[note.class] || []).push(note);
@@ -57,11 +59,25 @@ export default function Home({
           </div>
           {classes.map((c) => (
             <TabsContent key={c} value={c}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {notesByClass[c]?.map((note) => (
-                  <NoteCard key={note.id} note={note} />
-                ))}
-              </div>
+              {notesByClass[c]?.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  {notesByClass[c].map((note) => (
+                    <NoteCard key={note.id} note={note} />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-16 text-muted-foreground flex flex-col items-center gap-4">
+                  <FileText className="w-16 h-16 text-muted-foreground/50" />
+                  <h2 className="text-2xl font-semibold">
+                    {query ? "No Matching Notes" : "No Notes Yet"}
+                  </h2>
+                  <p>
+                    {query
+                      ? `No notes in this branch match your search for "${query}".`
+                      : "Be the first to upload a note for this branch!"}
+                  </p>
+                </div>
+              )}
             </TabsContent>
           ))}
         </Tabs>
