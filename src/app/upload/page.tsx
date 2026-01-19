@@ -25,7 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { engineeringBranches } from "@/lib/data";
+import { engineeringBranches, semesters } from "@/lib/data";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_FILE_TYPES = [
@@ -41,6 +41,7 @@ const noteSchema = z.object({
   class: z.enum(engineeringBranches, {
     required_error: "You need to select an engineering branch.",
   }),
+  semester: z.coerce.number({ required_error: "Please select a semester." }),
   content: z.string().min(20, "Content must be at least 20 characters long."),
   file: z
     .instanceof(File)
@@ -64,6 +65,7 @@ export default function UploadPage() {
     defaultValues: {
       title: "",
       class: undefined,
+      semester: undefined,
       content: "",
       file: undefined,
     },
@@ -73,6 +75,7 @@ export default function UploadPage() {
     const formData = new FormData();
     formData.append("title", data.title);
     formData.append("class", data.class);
+    formData.append("semester", data.semester.toString());
     formData.append("content", data.content);
     if (data.file) {
       formData.append("file", data.file);
@@ -148,6 +151,36 @@ export default function UploadPage() {
                       </Select>
                       <FormDescription>
                         The engineering branch this note belongs to.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="semester"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Semester</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value?.toString()}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a semester" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {semesters.map((sem) => (
+                            <SelectItem key={sem} value={sem.toString()}>
+                              Semester {sem}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormDescription>
+                        The semester this note belongs to.
                       </FormDescription>
                       <FormMessage />
                     </FormItem>

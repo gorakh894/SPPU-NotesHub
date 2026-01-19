@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { engineeringBranches } from "@/lib/data";
+import { engineeringBranches, semesters } from "@/lib/data";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_FILE_TYPES = [
@@ -17,6 +17,7 @@ const ACCEPTED_FILE_TYPES = [
 const noteSchema = z.object({
   title: z.string().min(5),
   class: z.enum(engineeringBranches),
+  semester: z.coerce.number().min(1).max(8),
   content: z.string().min(20),
   file: z
     .instanceof(File)
@@ -36,6 +37,7 @@ export async function uploadNote(formData: FormData) {
   const dataToValidate = {
     title: formData.get("title"),
     class: formData.get("class"),
+    semester: formData.get("semester"),
     content: formData.get("content"),
     file: file instanceof File && file.size > 0 ? file : undefined,
   };
@@ -58,6 +60,7 @@ export async function uploadNote(formData: FormData) {
   console.log("New note uploaded:", {
     title: validatedFields.data.title,
     class: validatedFields.data.class,
+    semester: validatedFields.data.semester,
     content: validatedFields.data.content,
   });
 

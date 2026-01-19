@@ -26,8 +26,9 @@ export default function NotePage({ params }: { params: { id: string } }) {
         </div>
 
         <article>
-          <div className="mb-6">
+          <div className="mb-6 flex items-center gap-2">
             <Badge variant="secondary">{note.class}</Badge>
+            <Badge variant="outline">Semester {note.semester}</Badge>
           </div>
           <h1 className="font-headline text-3xl md:text-5xl font-bold mb-4">
             {note.title}

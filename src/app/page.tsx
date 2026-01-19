@@ -5,26 +5,36 @@ import { FileText } from "lucide-react";
 export default function Home({
   searchParams,
 }: {
-  searchParams?: { q?: string; branch?: string };
+  searchParams?: { q?: string; branch?: string; semester?: string };
 }) {
   const query = searchParams?.q || "";
   const branch = searchParams?.branch || "";
+  const semester = searchParams?.semester || "";
 
   let notes = getNotes(query);
 
   if (branch) {
     notes = notes.filter((note) => note.class === branch);
   }
+  if (semester) {
+    notes = notes.filter((note) => note.semester.toString() === semester);
+  }
+
+  const title = branch
+    ? `${branch}${semester ? ` - Sem ${semester}` : ""}`
+    : "All Notes";
 
   return (
     <div className="flex-1 container mx-auto px-4 py-8 md:px-6 md:py-12">
       <section className="text-center mb-12 md:mb-16">
         <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter bg-gradient-to-r from-primary to-accent/80 text-transparent bg-clip-text">
-          {branch || "All Branches"}
+          {title}
         </h1>
         <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
           {branch
-            ? `Notes for ${branch}`
+            ? `Notes for ${branch}${
+                semester ? `, Semester ${semester}` : ""
+              }`
             : "Your collaborative hub for academic success. Browse, search, and share notes seamlessly."}
         </p>
       </section>
@@ -35,10 +45,8 @@ export default function Home({
           <h2 className="text-2xl font-semibold">No Notes Found</h2>
           <p>
             {query
-              ? `Your search for "${query}" did not match any notes ${
-                  branch ? `in ${branch}` : ""
-                }.`
-              : `There are no notes for ${branch} yet. Be the first to upload one!`}
+              ? `Your search for "${query}" did not match any notes.`
+              : `There are no notes for this selection yet. Be the first to upload one!`}
           </p>
         </div>
       ) : (
