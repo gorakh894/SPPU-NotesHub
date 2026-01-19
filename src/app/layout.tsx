@@ -3,6 +3,9 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { AppSidebar } from "@/components/AppSidebar";
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+
 
 export const metadata: Metadata = {
   title: "NexusNotes",
@@ -28,10 +31,15 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body bg-background text-foreground antialiased min-h-screen flex flex-col">
-        <Header />
-        <div className="flex-1">{children}</div>
-        <Footer />
+      <body className="font-body bg-background text-foreground antialiased">
+        <SidebarProvider>
+          <AppSidebar />
+          <SidebarInset>
+              <Header />
+              {children}
+              <Footer />
+          </SidebarInset>
+        </SidebarProvider>
         <Toaster />
       </body>
     </html>

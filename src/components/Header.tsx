@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Search, Upload } from "lucide-react";
+import { Search, Upload } from "lucide-react";
 import { useDebouncedCallback } from "use-debounce";
+import { SidebarTrigger } from "./ui/sidebar";
 
 function SearchInput() {
   const searchParams = useSearchParams();
@@ -37,14 +38,11 @@ function SearchInput() {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <Link href="/" className="mr-6 flex items-center gap-2">
-          <BookOpen className="h-6 w-6 text-primary" />
-          <span className="font-headline text-lg font-semibold">
-            NexusNotes
-          </span>
-        </Link>
+        <div className="md:hidden mr-4">
+          <SidebarTrigger />
+        </div>
         <div className="flex-1 flex justify-center">
           <SearchInput />
         </div>

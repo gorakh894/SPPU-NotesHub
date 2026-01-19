@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Loading() {
   return (
-    <main className="container mx-auto px-4 py-8 md:px-6 md:py-12">
+    <div className="container mx-auto flex-1 px-4 py-8 md:px-6 md:py-12">
       <div className="text-center mb-12 md:mb-16">
         <Skeleton className="h-12 md:h-16 w-3/4 mx-auto mb-4" />
         <Skeleton className="h-6 md:h-7 w-1/2 mx-auto" />
@@ -23,6 +23,6 @@ export default function Loading() {
           </div>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

@@ -90,7 +90,7 @@ export default function UploadPage() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8 md:py-12">
+    <div className="container mx-auto px-4 py-8 md:py-12 flex-1">
       <div className="max-w-2xl mx-auto">
         <Card>
           <CardHeader>
@@ -209,6 +209,6 @@ export default function UploadPage() {
           </CardContent>
         </Card>
       </div>
-    </main>
+    </div>
   );
 }

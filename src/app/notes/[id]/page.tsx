@@ -14,7 +14,7 @@ export default function NotePage({ params }: { params: { id: string } }) {
   }
 
   return (
-    <main className="container mx-auto px-4 py-8 md:py-12">
+    <div className="container mx-auto px-4 py-8 md:py-12 flex-1">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
           <Button variant="ghost" asChild>
@@ -56,6 +56,6 @@ export default function NotePage({ params }: { params: { id: string } }) {
           </div>
         </article>
       </div>
-    </main>
+    </div>
   );
 }
