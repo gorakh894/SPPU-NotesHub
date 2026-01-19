@@ -78,10 +78,10 @@ const notes: Note[] = [
 
 export const engineeringBranches = [
   'Computer Engineering',
-  'Information Technology (IT)',
+  'Information Technology',
   'Mechanical Engineering',
   'Civil Engineering',
-  'Electronics & Telecommunication (E&TC)',
+  'E&TC',
   'Electrical Engineering',
   'Artificial Intelligence (AI) & Data Science',
   'AI & ML',
