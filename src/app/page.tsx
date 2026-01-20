@@ -2,7 +2,7 @@ import { NoteCard } from "@/components/NoteCard";
 import { getNotes } from "@/lib/data";
 import { FileText } from "lucide-react";
 
-export default function Home({
+export default async function Home({
   searchParams,
 }: {
   searchParams?: { q?: string; branch?: string; semester?: string };
